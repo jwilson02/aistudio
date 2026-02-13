@@ -1,0 +1,26 @@
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #000;
+  color: #00AA00;
+  font-family: 'Courier New', Courier, monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  outline: none;
+}
+
+/* Custom scrollbar for inventory */
+.inventory::-webkit-scrollbar {
+  width: 10px;
+}
+.inventory::-webkit-scrollbar-track {
+  background: #000;
+}
+.inventory::-webkit-scrollbar-thumb {
+  background: #00AA00;
+}
