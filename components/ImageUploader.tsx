@@ -59,10 +59,11 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
       )}
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label htmlFor="file-upload" className="block text-sm font-medium text-gray-300 mb-2">
+          <span className="block text-sm font-medium text-gray-300 mb-2">
             1. Upload Image
-          </label>
+          </span>
           <label
+            htmlFor="file-upload"
             className={`flex justify-center w-full h-64 px-4 transition bg-gray-900/50 border-2 ${
               imagePreview ? 'border-cyan-500' : 'border-gray-600 border-dashed'
             } rounded-md appearance-none cursor-pointer hover:border-cyan-400 focus:outline-none`}
@@ -79,15 +80,15 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
                 </span>
               </span>
             )}
-            <input
-              id="file-upload"
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
-              className="hidden"
-            />
           </label>
+          <input
+            id="file-upload"
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleFileChange}
+            className="hidden"
+          />
         </div>
 
         <div>

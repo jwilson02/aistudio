@@ -1,7 +1,7 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { GeneratedAssets } from '../types';
-import { DownloadIcon, RefreshIcon } from './icons';
+import { DownloadIcon, RefreshIcon, CopyIcon, CheckIcon } from './icons';
 
 interface ResultDisplayProps {
   assets: GeneratedAssets;
@@ -9,7 +9,8 @@ interface ResultDisplayProps {
 }
 
 export const ResultDisplay: React.FC<ResultDisplayProps> = ({ assets, onReset }) => {
-  
+  const [isCopied, setIsCopied] = useState(false);
+
   const handleDownload = () => {
     const blob = new Blob([assets.stlContent], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
@@ -20,6 +21,12 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ assets, onReset })
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(assets.stlContent);
+    setIsCopied(true);
+    setTimeout(() => setIsCopied(false), 2000);
   };
 
   return (
@@ -41,13 +48,22 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ assets, onReset })
           <pre className="bg-gray-900/50 text-gray-300 p-4 rounded-lg border border-gray-700 max-h-72 overflow-auto text-xs">
             <code>{assets.stlContent}</code>
           </pre>
-          <button
-            onClick={handleDownload}
-            className="absolute top-2 right-2 p-2 bg-gray-700 hover:bg-cyan-600 rounded-md transition-colors text-gray-300 hover:text-white"
-            title="Download STL"
-          >
-            <DownloadIcon className="w-5 h-5" />
-          </button>
+          <div className="absolute top-2 right-2 flex space-x-2">
+            <button
+              onClick={handleCopy}
+              className="p-2 bg-gray-700 hover:bg-cyan-600 rounded-md transition-colors text-gray-300 hover:text-white"
+              title="Copy STL"
+            >
+              {isCopied ? <CheckIcon className="w-5 h-5 text-green-400" /> : <CopyIcon className="w-5 h-5" />}
+            </button>
+            <button
+              onClick={handleDownload}
+              className="p-2 bg-gray-700 hover:bg-cyan-600 rounded-md transition-colors text-gray-300 hover:text-white"
+              title="Download STL"
+            >
+              <DownloadIcon className="w-5 h-5" />
+            </button>
+          </div>
         </div>
       </div>
 
