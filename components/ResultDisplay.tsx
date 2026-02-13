@@ -2,6 +2,7 @@
 import React from 'react';
 import type { GeneratedAssets } from '../types';
 import { DownloadIcon, RefreshIcon } from './icons';
+import { StlViewer } from './StlViewer';
 
 interface ResultDisplayProps {
   assets: GeneratedAssets;
@@ -36,14 +37,12 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ assets, onReset })
       </div>
 
       <div>
-        <h2 className="text-2xl font-bold text-center mb-4 text-cyan-400">Simulated STL Model</h2>
+        <h2 className="text-2xl font-bold text-center mb-4 text-cyan-400">Simulated 3D Model</h2>
         <div className="relative">
-          <pre className="bg-gray-900/50 text-gray-300 p-4 rounded-lg border border-gray-700 max-h-72 overflow-auto text-xs">
-            <code>{assets.stlContent}</code>
-          </pre>
+          <StlViewer stlContent={assets.stlContent} />
           <button
             onClick={handleDownload}
-            className="absolute top-2 right-2 p-2 bg-gray-700 hover:bg-cyan-600 rounded-md transition-colors text-gray-300 hover:text-white"
+            className="absolute top-2 right-2 p-2 bg-gray-700/80 hover:bg-cyan-600 rounded-md transition-colors text-gray-300 hover:text-white backdrop-blur-sm z-10"
             title="Download STL"
           >
             <DownloadIcon className="w-5 h-5" />
