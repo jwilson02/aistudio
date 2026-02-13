@@ -1,14 +1,15 @@
 
 import React from 'react';
 import type { GeneratedAssets } from '../types';
-import { DownloadIcon, RefreshIcon } from './icons';
+import { DownloadIcon, RefreshIcon, PuzzleIcon } from './icons';
 
 interface ResultDisplayProps {
   assets: GeneratedAssets;
   onReset: () => void;
+  onStartPuzzle: (imageUrl: string) => void;
 }
 
-export const ResultDisplay: React.FC<ResultDisplayProps> = ({ assets, onReset }) => {
+export const ResultDisplay: React.FC<ResultDisplayProps> = ({ assets, onReset, onStartPuzzle }) => {
   
   const handleDownload = () => {
     const blob = new Blob([assets.stlContent], { type: 'text/plain' });
@@ -28,8 +29,17 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ assets, onReset })
         <h2 className="text-2xl font-bold text-center mb-4 text-cyan-400">Generated 3D Renders</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {assets.images.map((imgSrc, index) => (
-            <div key={index} className="aspect-square bg-gray-900/50 rounded-lg overflow-hidden border border-gray-700">
-              <img src={imgSrc} alt={`Render ${index + 1}`} className="h-full w-full object-cover hover:scale-105 transition-transform duration-300" />
+            <div key={index} className="group relative aspect-square bg-gray-900/50 rounded-lg overflow-hidden border border-gray-700">
+              <img src={imgSrc} alt={`Render ${index + 1}`} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <button
+                  onClick={() => onStartPuzzle(imgSrc)}
+                  className="p-2 bg-cyan-600 hover:bg-cyan-700 rounded-full text-white transform hover:scale-110 transition-all"
+                  title="Play Puzzle"
+                >
+                  <PuzzleIcon className="w-6 h-6" />
+                </button>
+              </div>
             </div>
           ))}
         </div>

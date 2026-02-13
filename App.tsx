@@ -2,6 +2,7 @@
 import React, { useState, useCallback } from 'react';
 import { ImageUploader } from './components/ImageUploader';
 import { ResultDisplay } from './components/ResultDisplay';
+import { PuzzleGame } from './components/PuzzleGame';
 import { Loader } from './components/Loader';
 import { LogoIcon } from './components/icons';
 import { getObjectDescription, generate3dAssets } from './services/geminiService';
@@ -12,6 +13,7 @@ const App: React.FC = () => {
   const [appState, setAppState] = useState<AppState>(AppState.IDLE);
   const [generatedAssets, setGeneratedAssets] = useState<GeneratedAssets | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [puzzleImage, setPuzzleImage] = useState<string | null>(null);
 
   const handleGenerate = useCallback(async (imageFile: File, prompt: string) => {
     setAppState(AppState.LOADING);
@@ -55,6 +57,17 @@ const App: React.FC = () => {
     setAppState(AppState.IDLE);
     setGeneratedAssets(null);
     setError(null);
+    setPuzzleImage(null);
+  };
+
+  const handleStartPuzzle = (imageUrl: string) => {
+    setPuzzleImage(imageUrl);
+    setAppState(AppState.PUZZLE);
+  };
+
+  const handleBackFromPuzzle = () => {
+    setAppState(AppState.RESULT);
+    setPuzzleImage(null);
   };
 
   const renderContent = () => {
@@ -64,7 +77,20 @@ const App: React.FC = () => {
       case AppState.LOADING:
         return <Loader />;
       case AppState.RESULT:
-        return generatedAssets && <ResultDisplay assets={generatedAssets} onReset={handleReset} />;
+        return generatedAssets && (
+          <ResultDisplay
+            assets={generatedAssets}
+            onReset={handleReset}
+            onStartPuzzle={handleStartPuzzle}
+          />
+        );
+      case AppState.PUZZLE:
+        return puzzleImage && (
+          <PuzzleGame
+            imageUrl={puzzleImage}
+            onBack={handleBackFromPuzzle}
+          />
+        );
       default:
         return null;
     }
