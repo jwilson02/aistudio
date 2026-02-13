@@ -1,5 +1,5 @@
 {
-  "name": "Object to 3D Model Generator",
-  "description": "An application that takes a user-uploaded image and a text prompt to identify an object, then generates multiple 3D-rendered views and a simulated STL model file for that object.",
+  "name": "Maniac Mansion SCUMM Demo",
+  "description": "A point-and-click adventure game engine in the style of SCUMM / Maniac Mansion.",
   "requestFramePermissions": []
 }
