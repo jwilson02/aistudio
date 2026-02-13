@@ -37,7 +37,7 @@ export const getObjectDescription = async (
 
 const generateRenderedImages = async (description: string): Promise<string[]> => {
     const response = await ai.models.generateImages({
-        model: 'imagen-4.0-generate-001',
+        model: 'imagen-3.0-generate-001',
         prompt: `Create a photorealistic 3D render of the following object on a neutral grey studio background with soft lighting: ${description}`,
         config: {
             numberOfImages: 4,
