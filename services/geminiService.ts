@@ -2,11 +2,12 @@
 import { GoogleGenAI } from "@google/genai";
 import type { GeneratedAssets } from '../types';
 
-if (!process.env.API_KEY) {
-  throw new Error("API_KEY environment variable not set");
-}
-
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const getAI = () => {
+  if (!process.env.API_KEY) {
+    throw new Error("API_KEY environment variable not set");
+  }
+  return new GoogleGenAI({ apiKey: process.env.API_KEY });
+};
 
 const fileToGenerativePart = (base64: string, mimeType: string) => {
   return {
@@ -22,6 +23,7 @@ export const getObjectDescription = async (
   mimeType: string,
   prompt: string
 ): Promise<string> => {
+  const ai = getAI();
   const imagePart = fileToGenerativePart(base64Image, mimeType);
   const textPart = {
     text: `Identify the '${prompt}' in the image. Generate a highly detailed, descriptive paragraph about its 3D shape, form, texture, and key geometric features. This description will be used to create a 3D model, so be specific about its contours, depth, and structure from all angles.`
@@ -36,6 +38,7 @@ export const getObjectDescription = async (
 };
 
 const generateRenderedImages = async (description: string): Promise<string[]> => {
+    const ai = getAI();
     const response = await ai.models.generateImages({
         model: 'imagen-4.0-generate-001',
         prompt: `Create a photorealistic 3D render of the following object on a neutral grey studio background with soft lighting: ${description}`,
@@ -50,6 +53,7 @@ const generateRenderedImages = async (description: string): Promise<string[]> =>
 };
 
 const generateStlContent = async (description: string): Promise<string> => {
+    const ai = getAI();
     const systemInstruction = `You are an expert in 3D modeling. Your task is to generate a simplified ASCII STL file format representation based on a textual description of an object. The STL should be syntactically correct but is for illustrative purposes. Do not include any explanation, just the STL code. Start with "solid object" and end with "endsolid object".`;
     
     const response = await ai.models.generateContent({
