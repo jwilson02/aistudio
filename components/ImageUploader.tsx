@@ -11,6 +11,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [prompt, setPrompt] = useState<string>('');
+  const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -25,12 +26,27 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
     }
   };
 
+  const handleDragEnter = (event: React.DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (event: React.DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    // Prevent flickering when dragging over children
+    if (event.currentTarget.contains(event.relatedTarget as Node)) {
+      return;
+    }
+    setIsDragging(false);
+  };
+
   const handleDragOver = (event: React.DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
   };
 
   const handleDrop = (event: React.DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
+    setIsDragging(false);
     const file = event.dataTransfer.files?.[0];
     if (file && file.type.startsWith('image/')) {
       setImageFile(file);
@@ -63,19 +79,25 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
             1. Upload Image
           </label>
           <label
-            className={`flex justify-center w-full h-64 px-4 transition bg-gray-900/50 border-2 ${
-              imagePreview ? 'border-cyan-500' : 'border-gray-600 border-dashed'
-            } rounded-md appearance-none cursor-pointer hover:border-cyan-400 focus:outline-none`}
+            className={`flex justify-center w-full h-64 px-4 transition-all duration-200 bg-gray-900/50 border-2 ${
+              isDragging
+                ? 'border-cyan-400 bg-gray-800 border-solid'
+                : imagePreview
+                ? 'border-cyan-500'
+                : 'border-gray-600 border-dashed'
+            } rounded-md appearance-none cursor-pointer hover:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-500 focus-within:ring-offset-2 focus-within:ring-offset-gray-900 outline-none`}
+            onDragEnter={handleDragEnter}
+            onDragLeave={handleDragLeave}
             onDragOver={handleDragOver}
             onDrop={handleDrop}
           >
             {imagePreview ? (
-              <img src={imagePreview} alt="Preview" className="h-full w-full object-contain" />
+              <img src={imagePreview} alt="Image preview" className="h-full w-full object-contain" />
             ) : (
-              <span className="flex items-center space-x-2">
-                <UploadIcon className="w-6 h-6 text-gray-500" />
-                <span className="font-medium text-gray-400">
-                  Drop an image, or <span className="text-cyan-400">click to browse</span>
+              <span className="flex items-center space-x-2 pointer-events-none">
+                <UploadIcon className={`w-6 h-6 ${isDragging ? 'text-cyan-400' : 'text-gray-500'} transition-colors`} />
+                <span className={`font-medium ${isDragging ? 'text-cyan-300' : 'text-gray-400'} transition-colors`}>
+                  {isDragging ? 'Drop it here!' : <>Drop an image, or <span className="text-cyan-400">click to browse</span></>}
                 </span>
               </span>
             )}
@@ -85,7 +107,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
               type="file"
               accept="image/*"
               onChange={handleFileChange}
-              className="hidden"
+              className="sr-only"
             />
           </label>
         </div>
