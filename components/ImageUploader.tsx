@@ -1,6 +1,5 @@
-
-import React, { useState, useRef } from 'react';
-import { UploadIcon } from './icons';
+import React, { useState, useCallback } from 'react';
+import { FileDropZone } from './FileDropZone';
 
 interface ImageUploaderProps {
   onGenerate: (imageFile: File, prompt: string) => void;
@@ -11,36 +10,17 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [prompt, setPrompt] = useState<string>('');
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setImageFile(file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const handleDragOver = (event: React.DragEvent<HTMLLabelElement>) => {
-    event.preventDefault();
-  };
-
-  const handleDrop = (event: React.DragEvent<HTMLLabelElement>) => {
-    event.preventDefault();
-    const file = event.dataTransfer.files?.[0];
-    if (file && file.type.startsWith('image/')) {
-      setImageFile(file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
+  // Optimize: Memoize file selection to keep the callback stable for FileDropZone.
+  // This prevents the FileDropZone from re-rendering on every keystroke in the prompt input.
+  const handleFileSelect = useCallback((file: File) => {
+    setImageFile(file);
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setImagePreview(reader.result as string);
+    };
+    reader.readAsDataURL(file);
+  }, []);
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -58,37 +38,11 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
         </div>
       )}
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div>
-          <label htmlFor="file-upload" className="block text-sm font-medium text-gray-300 mb-2">
-            1. Upload Image
-          </label>
-          <label
-            className={`flex justify-center w-full h-64 px-4 transition bg-gray-900/50 border-2 ${
-              imagePreview ? 'border-cyan-500' : 'border-gray-600 border-dashed'
-            } rounded-md appearance-none cursor-pointer hover:border-cyan-400 focus:outline-none`}
-            onDragOver={handleDragOver}
-            onDrop={handleDrop}
-          >
-            {imagePreview ? (
-              <img src={imagePreview} alt="Preview" className="h-full w-full object-contain" />
-            ) : (
-              <span className="flex items-center space-x-2">
-                <UploadIcon className="w-6 h-6 text-gray-500" />
-                <span className="font-medium text-gray-400">
-                  Drop an image, or <span className="text-cyan-400">click to browse</span>
-                </span>
-              </span>
-            )}
-            <input
-              id="file-upload"
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
-              className="hidden"
-            />
-          </label>
-        </div>
+        {/* Pass stable props to FileDropZone to leverage React.memo */}
+        <FileDropZone
+            imagePreview={imagePreview}
+            onFileSelect={handleFileSelect}
+        />
 
         <div>
           <label htmlFor="prompt" className="block text-sm font-medium text-gray-300 mb-2">
