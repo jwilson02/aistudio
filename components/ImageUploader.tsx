@@ -10,6 +10,7 @@ interface ImageUploaderProps {
 export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error }) => {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
   const [prompt, setPrompt] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -25,12 +26,25 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
     }
   };
 
+  const handleDragEnter = (event: React.DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (event: React.DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    if (event.relatedTarget === null || !event.currentTarget.contains(event.relatedTarget as Node)) {
+        setIsDragging(false);
+    }
+  };
+
   const handleDragOver = (event: React.DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
   };
 
   const handleDrop = (event: React.DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
+    setIsDragging(false);
     const file = event.dataTransfer.files?.[0];
     if (file && file.type.startsWith('image/')) {
       setImageFile(file);
@@ -63,13 +77,24 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
             1. Upload Image
           </label>
           <label
-            className={`flex justify-center w-full h-64 px-4 transition bg-gray-900/50 border-2 ${
-              imagePreview ? 'border-cyan-500' : 'border-gray-600 border-dashed'
+            className={`flex justify-center w-full h-64 px-4 transition-all duration-200 ease-in-out bg-gray-900/50 border-2 ${
+              isDragging
+                ? 'border-cyan-400 bg-gray-800 scale-[1.02]'
+                : imagePreview
+                ? 'border-cyan-500'
+                : 'border-gray-600 border-dashed'
             } rounded-md appearance-none cursor-pointer hover:border-cyan-400 focus:outline-none`}
+            onDragEnter={handleDragEnter}
+            onDragLeave={handleDragLeave}
             onDragOver={handleDragOver}
             onDrop={handleDrop}
           >
-            {imagePreview ? (
+            {isDragging ? (
+              <div className="flex flex-col items-center justify-center text-cyan-400 animate-pulse">
+                <UploadIcon className="w-10 h-10 mb-2" />
+                <span className="text-lg font-bold">Drop it here!</span>
+              </div>
+            ) : imagePreview ? (
               <img src={imagePreview} alt="Preview" className="h-full w-full object-contain" />
             ) : (
               <span className="flex items-center space-x-2">
