@@ -10,6 +10,7 @@ interface ImageUploaderProps {
 export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error }) => {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
   const [prompt, setPrompt] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -25,12 +26,36 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
     }
   };
 
+  const handleDragEnter = (event: React.DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (event: React.DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    // Only set dragging to false if we're actually leaving the container,
+    // not just entering a child element
+    if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) {
+      return;
+    }
+    setIsDragging(false);
+  };
+
   const handleDragOver = (event: React.DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
+    event.stopPropagation();
+    // Ensure isDragging is true during drag over (in case enter was missed or cleared)
+    if (!isDragging) setIsDragging(true);
   };
 
   const handleDrop = (event: React.DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
+    event.stopPropagation();
+    setIsDragging(false);
+
     const file = event.dataTransfer.files?.[0];
     if (file && file.type.startsWith('image/')) {
       setImageFile(file);
@@ -63,19 +88,25 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
             1. Upload Image
           </label>
           <label
-            className={`flex justify-center w-full h-64 px-4 transition bg-gray-900/50 border-2 ${
-              imagePreview ? 'border-cyan-500' : 'border-gray-600 border-dashed'
-            } rounded-md appearance-none cursor-pointer hover:border-cyan-400 focus:outline-none`}
+            className={`flex justify-center w-full h-64 px-4 transition border-2 ${
+              isDragging
+                ? 'border-cyan-400 bg-gray-800'
+                : imagePreview
+                  ? 'border-cyan-500 bg-gray-900/50'
+                  : 'border-gray-600 border-dashed bg-gray-900/50'
+            } rounded-md appearance-none cursor-pointer hover:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-500 focus-within:ring-offset-2 focus-within:ring-offset-gray-800`}
+            onDragEnter={handleDragEnter}
+            onDragLeave={handleDragLeave}
             onDragOver={handleDragOver}
             onDrop={handleDrop}
           >
             {imagePreview ? (
-              <img src={imagePreview} alt="Preview" className="h-full w-full object-contain" />
+              <img src={imagePreview} alt="Image preview" className="h-full w-full object-contain" />
             ) : (
-              <span className="flex items-center space-x-2">
-                <UploadIcon className="w-6 h-6 text-gray-500" />
-                <span className="font-medium text-gray-400">
-                  Drop an image, or <span className="text-cyan-400">click to browse</span>
+              <span className="flex items-center space-x-2 pointer-events-none">
+                <UploadIcon className={`w-6 h-6 ${isDragging ? 'text-cyan-400' : 'text-gray-500'}`} />
+                <span className={`font-medium ${isDragging ? 'text-cyan-100' : 'text-gray-400'}`}>
+                  {isDragging ? 'Drop to upload' : <>Drop an image, or <span className="text-cyan-400">click to browse</span></>}
                 </span>
               </span>
             )}
@@ -85,7 +116,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
               type="file"
               accept="image/*"
               onChange={handleFileChange}
-              className="hidden"
+              className="sr-only"
             />
           </label>
         </div>
