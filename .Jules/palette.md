@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessible Loading States
+**Learning:** Screen readers need explicit instructions to announce dynamic status updates without restarting the entire region.
+**Action:** Use `role="status"` with `aria-live="polite"` on the container, and `aria-atomic="false"` (or omit if default behavior is desired but explicit is safer for some combos) to ensure only the changed text is announced, not the whole component repeatedly. Hide decorative spinners with `aria-hidden="true"`.
