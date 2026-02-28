@@ -1,0 +1,3 @@
+## 2024-05-24 - File Input Accessibility in Custom Dropzones
+**Learning:** Using `hidden` on a `<input type="file">` element inside a custom `<label>` dropzone completely removes it from the accessibility tree, making it impossible for keyboard-only users to focus on it and trigger the file picker.
+**Action:** Always use a screen-reader-only utility class like `sr-only` instead of `hidden` for the hidden file input. Additionally, apply `focus-within` styling (e.g., `focus-within:ring-2`) to the parent `<label>` container so that when the invisible file input receives keyboard focus, the user sees a visible focus ring on the entire dropzone area.
