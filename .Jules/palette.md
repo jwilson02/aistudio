@@ -1,0 +1,3 @@
+## 2026-03-02 - Accessible Loading State
+**Learning:** For dynamic loading text that updates periodically, using `role="status"` with `aria-live="polite"` and `aria-atomic="false"` ensures screen readers announce the changing text without repeating the static header ("Generating Your 3D Model"). Decorative icons within the loader should also be explicitly hidden with `aria-hidden="true"`.
+**Action:** When implementing loaders with dynamic status messages, apply this specific combination of ARIA attributes to the text container, and hide the decorative SVG.
