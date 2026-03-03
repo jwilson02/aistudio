@@ -1,0 +1,3 @@
+## 2024-05-24 - File Input Keyboard Accessibility & Drag/Drop Flickering
+**Learning:** Using `className="hidden"` on file inputs completely removes them from the accessibility tree, making them un-focusable via keyboard. Additionally, React `onDragLeave` events on a container will fire when dragging over its children, causing visual flickering.
+**Action:** Use `sr-only` to keep inputs focusable and apply `focus-within` styles to parent labels to ensure visible keyboard focus. For drag-and-drop, check if `event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)` in `onDragLeave` handlers to prevent state flickering.
