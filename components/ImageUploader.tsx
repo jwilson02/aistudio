@@ -25,12 +25,24 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
     }
   };
 
+  const [isDragging, setIsDragging] = useState(false);
+
   const handleDragOver = (event: React.DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (event: React.DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) {
+      return;
+    }
+    setIsDragging(false);
   };
 
   const handleDrop = (event: React.DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
+    setIsDragging(false);
     const file = event.dataTransfer.files?.[0];
     if (file && file.type.startsWith('image/')) {
       setImageFile(file);
@@ -63,10 +75,11 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
             1. Upload Image
           </label>
           <label
-            className={`flex justify-center w-full h-64 px-4 transition bg-gray-900/50 border-2 ${
-              imagePreview ? 'border-cyan-500' : 'border-gray-600 border-dashed'
-            } rounded-md appearance-none cursor-pointer hover:border-cyan-400 focus:outline-none`}
+            className={`flex justify-center w-full h-64 px-4 transition border-2 ${
+              isDragging ? 'border-cyan-400 bg-cyan-900/20' : imagePreview ? 'border-cyan-500 bg-gray-900/50' : 'border-gray-600 border-dashed bg-gray-900/50'
+            } rounded-md appearance-none cursor-pointer hover:border-cyan-400 focus-within:outline-none focus-within:ring-2 focus-within:ring-cyan-500 focus-within:ring-offset-2 focus-within:ring-offset-gray-800`}
             onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
             onDrop={handleDrop}
           >
             {imagePreview ? (
@@ -85,7 +98,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
               type="file"
               accept="image/*"
               onChange={handleFileChange}
-              className="hidden"
+              className="sr-only"
             />
           </label>
         </div>
