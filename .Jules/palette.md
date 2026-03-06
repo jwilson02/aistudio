@@ -1,0 +1,3 @@
+## 2024-05-14 - Accessible File Input UI Patterns
+**Learning:** Hiding file inputs using `hidden` (or `display: none`) removes them from the accessibility tree and breaks keyboard navigation. Styling a parent label as a drag-and-drop/upload zone requires keeping the input accessible using `sr-only` and applying `focus-within` styling to the parent container so keyboard users get a visual focus ring.
+**Action:** Always use `sr-only` combined with `focus-within` on the parent for styled `<input type="file" />` elements rather than hiding the input completely. Ensure any decorative icons inside the label have `aria-hidden="true"`.
