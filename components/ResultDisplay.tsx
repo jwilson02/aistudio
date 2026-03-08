@@ -45,8 +45,9 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ assets, onReset })
             onClick={handleDownload}
             className="absolute top-2 right-2 p-2 bg-gray-700 hover:bg-cyan-600 rounded-md transition-colors text-gray-300 hover:text-white"
             title="Download STL"
+            aria-label="Download STL model"
           >
-            <DownloadIcon className="w-5 h-5" />
+            <DownloadIcon className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -56,7 +57,7 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ assets, onReset })
           onClick={onReset}
           className="flex items-center justify-center py-2 px-6 border border-transparent rounded-lg shadow-sm text-base font-medium text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-purple-500 transition-all duration-300"
         >
-          <RefreshIcon className="w-5 h-5 mr-2"/>
+          <RefreshIcon className="w-5 h-5 mr-2" aria-hidden="true" />
           Start Over
         </button>
       </div>
