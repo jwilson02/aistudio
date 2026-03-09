@@ -1,0 +1,3 @@
+## 2025-03-09 - Faster Image Previews with URL.createObjectURL
+**Learning:** Using `FileReader.readAsDataURL` to generate local image previews blocks the main thread and uses significant memory by converting the entire file into a base64 string. In a React context, this can cause noticeable UI stutter during drag-and-drop or file selection for high-resolution images.
+**Action:** Always prefer `URL.createObjectURL(file)` for rendering local image previews. It instantly creates a cheap, synchronous reference to the file. Crucially, pair this with a `useEffect` hook to call `URL.revokeObjectURL` when the preview state changes or the component unmounts to prevent memory leaks.
