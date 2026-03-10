@@ -1,5 +1,5 @@
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { UploadIcon } from './icons';
 
 interface ImageUploaderProps {
@@ -13,15 +13,25 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
   const [prompt, setPrompt] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Clean up the object URL to avoid memory leaks when the component unmounts or preview changes
+  useEffect(() => {
+    return () => {
+      if (imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+    };
+  }, [imagePreview]);
+
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       setImageFile(file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
+      // ⚡ Bolt: Performance Improvement
+      // Replacing FileReader.readAsDataURL with URL.createObjectURL.
+      // FileReader reads the entire image into memory as a base64 string,
+      // which can block the main thread and use significant memory for large images.
+      // createObjectURL creates an immediate, lightweight memory reference instead.
+      setImagePreview(URL.createObjectURL(file));
     }
   };
 
@@ -34,11 +44,9 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
     const file = event.dataTransfer.files?.[0];
     if (file && file.type.startsWith('image/')) {
       setImageFile(file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
+      // ⚡ Bolt: Performance Improvement
+      // Replacing FileReader.readAsDataURL with URL.createObjectURL.
+      setImagePreview(URL.createObjectURL(file));
     }
   };
 
