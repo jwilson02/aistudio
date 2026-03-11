@@ -1,0 +1,3 @@
+## 2024-05-18 - [Optimize Image Previews]
+**Learning:** Using `FileReader.readAsDataURL` to generate base64 strings for local image previews blocks the main thread and uses excessive memory, especially for larger image files.
+**Action:** Always prefer `URL.createObjectURL(file)` over `FileReader.readAsDataURL` for local UI previews to ensure non-blocking, memory-efficient rendering. Ensure that `URL.revokeObjectURL` is called in `useEffect` cleanups to prevent memory leaks.
