@@ -1,0 +1,3 @@
+## 2024-05-24 - Image Preview Performance
+**Learning:** Using `FileReader.readAsDataURL` for local file previews in React creates unnecessary large base64 strings in memory and blocks the main thread.
+**Action:** Prefer `URL.createObjectURL(file)` combined with a `useEffect` to safely call `URL.revokeObjectURL(url)` on unmount or URL change to maximize rendering performance while preventing memory leaks.
