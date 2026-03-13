@@ -73,7 +73,7 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-900 text-gray-100 flex flex-col items-center p-4 sm:p-6 lg:p-8">
       <header className="w-full max-w-4xl flex items-center justify-center mb-6">
-        <LogoIcon className="w-10 h-10 mr-3 text-cyan-400" />
+        <LogoIcon className="w-10 h-10 mr-3 text-cyan-400" aria-hidden="true" />
         <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 text-transparent bg-clip-text">
           Object to 3D Model
         </h1>
