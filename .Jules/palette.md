@@ -1,0 +1,3 @@
+## 2025-03-15 - Accessibility for Dynamic Loading Messages
+**Learning:** For loading components with static headers and dynamic sub-messages, `role='status'`, `aria-live='polite'`, and `aria-atomic='false'` should be applied specifically to the element containing the dynamic text, not the parent container. This prevents redundant screen reader announcements of the static header every time the message changes. Decorative icons should also use `aria-hidden='true'`.
+**Action:** When adding or reviewing dynamic loading states, ensure ARIA live region attributes are localized to the specific text that changes to avoid overwhelming screen reader users.
