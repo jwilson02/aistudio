@@ -1,0 +1,3 @@
+## 2024-05-14 - Accessible File Inputs with Visual Focus
+**Learning:** Using `display: none` or `hidden` on an `<input type="file">` within a styled `<label>` breaks keyboard navigation because the input becomes completely non-focusable by the browser. Tabbing past it removes it from the focus sequence, breaking keyboard accessibility for file uploads.
+**Action:** Replace `hidden` with `sr-only` on the `<input>` to keep it in the DOM and visually hide it without removing it from the keyboard tab sequence. Apply `focus-within` styles to the parent `<label>` container to provide a visible focus ring when the visually hidden input receives keyboard focus, restoring proper keyboard operability for file uploads.
