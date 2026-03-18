@@ -1,0 +1,3 @@
+## 2024-10-25 - File Dropzone Accessibility Pattern
+**Learning:** Using `className="hidden"` on file inputs completely removes them from the accessibility tree and prevents keyboard users from reaching them via the Tab key.
+**Action:** Always replace `className="hidden"` with Tailwind's `className="sr-only"` on file inputs inside dropzones to keep them accessible. Pair this with a `focus-within` selector on the parent visual container (e.g., `focus-within:ring-2 focus-within:ring-cyan-500 focus-within:ring-offset-2 focus-within:ring-offset-gray-800`) to provide a clear, visible focus ring when the screen-reader-only element receives focus.
