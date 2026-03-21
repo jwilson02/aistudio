@@ -1,0 +1,3 @@
+## 2024-05-18 - Avoid `hidden` on File Inputs
+**Learning:** Using `className="hidden"` completely removes an element from the accessibility tree, making it impossible to focus via keyboard navigation. Even if there's a custom label behaving as the interactive "dropzone", the underlying `input[type="file"]` must remain focusable to be accessible.
+**Action:** Instead of `hidden`, use Tailwind's `sr-only` class to visually hide the input but keep it accessible for screen readers and keyboard users. Pair this with `focus-within:ring-*` classes on the parent label to provide a clear, visual focus indicator when the user tabs into the hidden file input.
