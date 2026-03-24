@@ -1,0 +1,3 @@
+## 2024-03-24 - File Input Dropzone Accessibility
+**Learning:** Using `className="hidden"` on file inputs inside dropzones completely removes them from the accessibility tree and breaks keyboard navigation (tab order). Sighted keyboard users and screen readers cannot access the input.
+**Action:** Always use `sr-only` (screen-reader only) for visually hidden file inputs to maintain accessibility. Additionally, apply `focus-within` styles to the parent wrapper (e.g., `<label>`) so the visual focus indicator is visible when the nested `sr-only` input receives focus.
