@@ -1,0 +1,3 @@
+## 2024-03-23 - Image Preview Optimization
+**Learning:** Using `FileReader.readAsDataURL` for image previews can cause performance issues because it synchronously encodes the file into a large base64 string, which blocks the main thread and significantly increases memory usage, especially for large image files.
+**Action:** Always prefer `URL.createObjectURL` for generating local file previews in the UI. It creates a lightweight reference to the file object without loading its content into memory. Remember to explicitly revoke the URL using `URL.revokeObjectURL` in a `useEffect` cleanup function to prevent memory leaks when the component unmounts or the file changes.
