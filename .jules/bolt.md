@@ -1,0 +1,3 @@
+## 2024-05-28 - Image Preview Optimization
+**Learning:** For rendering local image previews in the UI, `FileReader.readAsDataURL` reads the file sequentially and converts it into a large base64 string, which blocks the main thread and consumes unnecessary memory. `URL.createObjectURL(file)` is significantly faster and more memory-efficient because it directly provides a reference to the local file without reading its contents into memory.
+**Action:** Use `URL.createObjectURL` for immediate UI previews, and restrict `FileReader` strictly to instances where a data URL or base64 string is actually required (e.g., preparing the payload for the Gemini API call). Ensure `URL.revokeObjectURL` is called on cleanup.
