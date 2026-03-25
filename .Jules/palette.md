@@ -1,0 +1,3 @@
+## 2024-05-18 - Prevent Redundant Screen Reader Announcements in Loaders
+**Learning:** Applying `role="status"` and `aria-live="polite"` to the parent container of a loading component (e.g., `<Loader>`) causes screen readers to redundantly announce static text (like "Generating Your 3D Model") every time the inner dynamic text changes.
+**Action:** Always apply `role="status"`, `aria-live="polite"`, and `aria-atomic="false"` specifically to the text element that changes dynamically, rather than the parent container. Also, mark decorative icons with `aria-hidden="true"`.
