@@ -1,0 +1,3 @@
+## 2024-03-27 - Prefer URL.createObjectURL over FileReader for Image Previews
+**Learning:** In React, `URL.createObjectURL` is a more performant choice for creating local image previews compared to `FileReader.readAsDataURL()`. It generates a simple object URL referencing the file in memory rather than reading the entire file content into a massive base64 string, which blocks the main thread and consumes significantly more memory.
+**Action:** Always use `URL.createObjectURL` for client-side image previews, ensuring proper cleanup using `URL.revokeObjectURL` within a `useEffect` hook to prevent memory leaks.
