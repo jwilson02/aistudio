@@ -1,0 +1,3 @@
+## 2024-05-24 - Efficient Image Preview Optimization
+**Learning:** Using `FileReader.readAsDataURL` for local image previews blocks the main thread and uses significant memory by converting files to base64 strings. `URL.createObjectURL` is more memory efficient and avoids main thread blocking, while `useEffect` is required to prevent React image flickering during cleanup.
+**Action:** Always prefer `URL.createObjectURL` over `FileReader.readAsDataURL` for temporary image previews in React, and strictly use `useEffect` for `URL.revokeObjectURL` cleanup instead of doing it manually inside event handlers.
