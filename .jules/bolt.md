@@ -1,0 +1,3 @@
+## 2023-10-27 - [Avoid FileReader for Local Image Previews]
+**Learning:** Using `FileReader.readAsDataURL` to generate image previews in the UI base64 encodes the entire file on the main thread, leading to potential blocking and high memory usage, particularly for large image assets.
+**Action:** Always prefer `URL.createObjectURL(file)` when generating local temporary previews for File objects. Ensure the created object URL is properly revoked (e.g. inside a `useEffect` cleanup function) to prevent memory leaks, specifically taking care to handle React 18's Strict Mode where components mount, unmount, and remount immediately.
