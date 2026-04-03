@@ -1,0 +1,3 @@
+## 2024-04-03 - Avoid FileReader for Image Previews
+**Learning:** Using `FileReader.readAsDataURL` to generate base64 strings for local image previews blocks the main thread and consumes unnecessary memory, causing jank during file selection. Creating previews with `URL.createObjectURL` is significantly faster and uses less memory. In React 18 Strict Mode, object URLs must be created and revoked within a `useEffect` hook dependent on the file object to prevent premature revocation bugs.
+**Action:** Always prefer `URL.createObjectURL` coupled with proper `useEffect` cleanup for generating local file previews over `FileReader`.
