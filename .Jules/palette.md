@@ -1,0 +1,3 @@
+## 2026-04-04 - Accessible File Upload Focus States
+**Learning:** Using `className="hidden"` on file inputs completely removes them from the accessibility tree, breaking keyboard navigation. Using `sr-only` keeps them focusable, but they need visual focus indicators on their parent containers.
+**Action:** Always use `sr-only` for visually hidden file inputs and apply `focus-within` styles to their parent label container to ensure keyboard users see clear focus rings.
