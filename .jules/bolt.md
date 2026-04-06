@@ -1,0 +1,3 @@
+## 2024-04-06 - Replacing FileReader with createObjectURL
+**Learning:** Using `FileReader.readAsDataURL` to generate image previews blocks the main thread with synchronous base64 encoding, especially for large files. `URL.createObjectURL` creates a reference instantly, deferring the expensive base64 encoding until it's actually needed for the API call. Also, to prevent premature revocation in React 18 Strict Mode, `URL.revokeObjectURL` must be returned as the cleanup function from the same `useEffect` where the URL was created.
+**Action:** Use `URL.createObjectURL` within a `useEffect` hook for component previews, and keep base64 encoding localized to the actual API upload logic.
