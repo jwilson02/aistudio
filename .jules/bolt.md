@@ -1,0 +1,3 @@
+## 2024-04-10 - URL.createObjectURL vs FileReader
+**Learning:** Using `FileReader.readAsDataURL()` for local image previews converts the entire file into a base64 string in memory, which can block the main thread and consume significant RAM for large images. Replacing it with `URL.createObjectURL()` creates a lightweight reference to the local file, providing instant previews with minimal memory overhead.
+**Action:** Default to `URL.createObjectURL()` for local file previews in React applications, ensuring to clean up the reference using `URL.revokeObjectURL()` inside a `useEffect` cleanup function to prevent memory leaks.
