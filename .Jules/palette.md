@@ -1,0 +1,3 @@
+## 2024-04-25 - File Input Accessibility
+**Learning:** Using `className="hidden"` on file inputs breaks keyboard navigation. The project uses `sr-only` for visually hidden inputs (available via Tailwind) and `focus-within` on parent containers to ensure they remain in the accessibility tree and provide visual focus rings.
+**Action:** Replace `hidden` with `sr-only` on file inputs, and add `focus-within:ring-2 focus-within:ring-cyan-500 focus-within:ring-offset-2 focus-within:ring-offset-gray-800` to their parent `<label>` container.
