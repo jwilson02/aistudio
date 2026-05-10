@@ -1,0 +1,3 @@
+## 2024-05-10 - Local Image Preview Optimization Limits
+**Learning:** While `FileReader` is a performance bottleneck for generating local image previews (blocking the main thread), it cannot be completely eliminated from the application. `App.tsx` strictly requires `FileReader` to convert images to base64 because the Gemini API mandates this format.
+**Action:** Apply `URL.createObjectURL` optimization only for local previews in components like `ImageUploader`. Ensure raw `File` objects are passed to parent components (`App.tsx`) so the required base64 conversion can still occur independently for API calls.
