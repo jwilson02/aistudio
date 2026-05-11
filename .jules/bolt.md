@@ -1,0 +1,3 @@
+## 2024-03-20 - Image Preview Optimization
+**Learning:** Using `FileReader.readAsDataURL` to generate image previews in React components (like `ImageUploader`) blocks the main thread, especially for larger image files, because it synchronously encodes the file to a base64 string.
+**Action:** Always prefer `URL.createObjectURL(file)` inside a `useEffect` (with a cleanup function calling `URL.revokeObjectURL`) for local image previews. This delegates the processing to the browser natively, avoiding main thread blockage and improving UI responsiveness during file uploads. The base64 conversion can be deferred until it's absolutely necessary (e.g., when sending to an API).
