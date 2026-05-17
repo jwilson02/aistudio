@@ -1,0 +1,3 @@
+## 2024-03-01 - URL.createObjectURL for synchronous local file preview
+**Learning:** `FileReader.readAsDataURL` base64 encodes the entire file before triggering its `onloadend` event. For local file previews, this is an unnecessarily slow, synchronous, main-thread-blocking operation that can lag the UI, especially for larger image files.
+**Action:** Use `URL.createObjectURL` instead. It instantly creates a reference URL to the local file without any encoding overhead, drastically improving perceived performance for immediate visual feedback. Remember to clean up with `URL.revokeObjectURL` in a `useEffect` cleanup hook to prevent memory leaks when the component unmounts or state updates.
