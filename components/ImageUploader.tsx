@@ -1,5 +1,5 @@
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { UploadIcon } from './icons';
 
 interface ImageUploaderProps {
@@ -13,15 +13,26 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
   const [prompt, setPrompt] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // ⚡ Bolt Performance Optimization:
+  // Clean up object URLs to prevent memory leaks when the component unmounts
+  // or when the imagePreview state changes to a new URL.
+  useEffect(() => {
+    return () => {
+      if (imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+    };
+  }, [imagePreview]);
+
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       setImageFile(file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
+      // ⚡ Bolt Performance Optimization:
+      // Use URL.createObjectURL instead of FileReader for local image previews.
+      // This is synchronous, O(1) time complexity, and consumes significantly less memory
+      // because it creates a direct reference instead of base64 encoding the entire file.
+      setImagePreview(URL.createObjectURL(file));
     }
   };
 
@@ -34,11 +45,9 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
     const file = event.dataTransfer.files?.[0];
     if (file && file.type.startsWith('image/')) {
       setImageFile(file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
+      // ⚡ Bolt Performance Optimization:
+      // Use URL.createObjectURL for faster, more memory-efficient preview generation.
+      setImagePreview(URL.createObjectURL(file));
     }
   };
 
