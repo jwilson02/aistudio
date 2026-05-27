@@ -1,0 +1,3 @@
+## 2025-05-27 - [URL.createObjectURL memory management in React]
+**Learning:** When using `URL.createObjectURL()` in a React component state (like `imagePreview`), it's crucial to explicitly revoke the object URL via `URL.revokeObjectURL()` inside a `useEffect` cleanup function. If not, the memory allocated for the file reference will persist until the document is unloaded, leading to memory leaks on repeated file uploads or unmounting components.
+**Action:** Always pair `URL.createObjectURL()` with a corresponding `URL.revokeObjectURL()` inside a `useEffect` cleanup hook that watches the specific state variable holding the URL.
