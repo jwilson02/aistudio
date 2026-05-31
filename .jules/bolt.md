@@ -1,0 +1,3 @@
+## 2023-10-27 - [Zero-copy Image Preview]
+**Learning:** `FileReader.readAsDataURL` reads an entire file into memory as a base64 encoded string, which heavily blocks the main thread and causes major stutter when rendering an image preview for large files during upload.
+**Action:** Use `URL.createObjectURL(file)` when implementing image previews. It instantly generates a zero-copy pointer for the browser, improving performance significantly, while avoiding expensive main thread allocations. Always remember to use `URL.revokeObjectURL` during component unmount or state changes to prevent memory leaks.
