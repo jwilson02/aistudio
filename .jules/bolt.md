@@ -1,0 +1,5 @@
+## 2026-06-08 - False Positive Regressions with URL.createObjectURL
+
+**Learning:** When reviewing code optimizations that replace `FileReader` with `URL.createObjectURL()` for frontend image preview generation, automated code review tools may mistakenly flag this as a critical regression. The assumption is often that the `onGenerate` prop expects a Base64 string payload and will break if it receives a local blob URL instead. However, in this specific application architecture, the `App.tsx` parent component correctly receives the raw `File` object from `ImageUploader` and handles the Base64 encoding asynchronously itself. The optimization strictly isolates the synchronous Base64 conversion overhead to the submission phase, avoiding UI blocking during the initial preview rendering.
+
+**Action:** Be aware that automated review tools might misinterpret the data flow between components when `URL.createObjectURL()` is introduced. Always manually verify the parent component's API expectations (e.g., confirming `onGenerate` expects a `File` object, not a string) before accepting a regression failure.
