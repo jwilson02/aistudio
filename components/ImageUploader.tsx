@@ -65,7 +65,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
           <label
             className={`flex justify-center w-full h-64 px-4 transition bg-gray-900/50 border-2 ${
               imagePreview ? 'border-cyan-500' : 'border-gray-600 border-dashed'
-            } rounded-md appearance-none cursor-pointer hover:border-cyan-400 focus:outline-none`}
+            } rounded-md appearance-none cursor-pointer hover:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-500 focus-within:border-transparent`}
             onDragOver={handleDragOver}
             onDrop={handleDrop}
           >
@@ -85,7 +85,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ onGenerate, error 
               type="file"
               accept="image/*"
               onChange={handleFileChange}
-              className="hidden"
+              className="sr-only"
             />
           </label>
         </div>
