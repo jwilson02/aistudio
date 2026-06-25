@@ -1,0 +1,3 @@
+## 2025-03-08 - Use URL.createObjectURL safely with React 19
+**Learning:** React 19 Strict Mode mounts, unmounts, and remounts components on first render in development to spot side-effect bugs. For generating object URLs from files, creating them directly in event handlers (`onChange` or `onDrop`) can lead to memory leaks or broken images if the component re-renders.
+**Action:** Always generate and revoke object URLs symmetrically within a `useEffect` that has the underlying File state as its dependency. This guarantees safe initialization and cleanup that survives Strict Mode remounting without throwing premature revocation errors.
