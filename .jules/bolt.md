@@ -1,0 +1,3 @@
+## 2024-06-27 - Fast Image Previews
+**Learning:** In React components like `ImageUploader`, using `FileReader.readAsDataURL` to generate image previews is slow and memory-intensive because it converts the entire file payload into a Base64 string, blocking the main thread.
+**Action:** Always prefer `URL.createObjectURL(file)` to generate a synchronous, lightweight reference to the file in memory for local image previews. When implementing this in React 19, wrap the logic symmetrically inside a `useEffect` hook to explicitly handle `URL.revokeObjectURL(objectUrl)` on unmount/re-render, thus safely preventing memory leaks and accommodating Strict Mode execution.
