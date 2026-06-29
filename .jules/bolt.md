@@ -1,0 +1,3 @@
+## 2025-03-05 - Safe Image Preview Optimization
+**Learning:** Using `FileReader.readAsDataURL()` for rendering local image previews is a massive performance bottleneck on the main thread and consumes unnecessary memory compared to instantaneous `URL.createObjectURL()`. However, generating object URLs safely in React 19 Strict Mode requires symmetric creation and revocation.
+**Action:** When optimizing file uploads in React, replace `FileReader` with `URL.createObjectURL()`, but strictly centralize its generation and cleanup (`URL.revokeObjectURL()`) within a `useEffect` hook dependent on the file state, rather than generating it synchronously within event handlers like `onChange` or `onDrop`.
