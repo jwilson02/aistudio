@@ -1,0 +1,3 @@
+## 2026-07-01 - Optimize Image Previews with URL.createObjectURL
+**Learning:** In a React application handling file uploads, generating image previews using `FileReader` (which reads the file into a base64 string synchronously) can block the main thread and consume significant memory for large images.
+**Action:** Replace `FileReader` with `URL.createObjectURL(file)` when generating simple local previews. It creates a fast, memory-efficient pointer to the blob. Remember to symmetrically revoke the object URL in the `useEffect` cleanup function to avoid memory leaks, particularly important under React Strict Mode.
