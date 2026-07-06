@@ -43,8 +43,9 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ assets, onReset })
           </pre>
           <button
             onClick={handleDownload}
-            className="absolute top-2 right-2 p-2 bg-gray-700 hover:bg-cyan-600 rounded-md transition-colors text-gray-300 hover:text-white"
+            className="absolute top-2 right-2 p-2 bg-gray-700 hover:bg-cyan-600 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none rounded-md transition-colors text-gray-300 hover:text-white"
             title="Download STL"
+            aria-label="Download STL"
           >
             <DownloadIcon className="w-5 h-5" />
           </button>
